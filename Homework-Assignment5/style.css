@@ -1,0 +1,252 @@
+.container {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+}
+
+header {
+    grid-area: header;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+header h1 {
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+header h2 {
+    margin: 0;
+    padding: 10px;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+main {
+    grid-area: main;
+    overflow-y: auto;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+}
+
+.footer {
+    grid-area: footer;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    padding: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    flex-shrink: 0;
+}
+
+#contact {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+}
+
+.sidebar {
+    font-size: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 60%;
+
+    margin-top: 40px;
+}
+
+.sidebar a:hover {
+    color: #89aaa5;
+
+    background-color: rgba(216, 231, 223, 0.387);
+    transform: translateY(-3px);
+    border-radius: 8px;
+}
+
+.sidebar a {
+    flex-grow: 1;
+    text-align: center;
+    text-decoration: none;
+    color: black
+}
+
+.resume {
+    display: flex;
+    bottom: 250px;
+    left: 20px;
+    
+    background-color: #f4f4f4;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.resume:hover {
+    color: #edecec;
+
+    background-color: #d2cfcf;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(123, 28, 28, 0.2)
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 24px;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#skills {
+    padding: 40px;
+    flex-grow: 1;
+    flex-shrink: 1;
+
+}
+
+.skill-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.skill-card {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.skill-card h4 {
+    margin-bottom: 10px;
+}
+
+.skill-grid,
+.projects-grid {
+    flex-grow: 1;
+    flex-shrink: 1;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.project {
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        grid-template-areas: 
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .resume {
+        position: static;
+        margin-top: 15px;
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .skill-card {
+        width: 100%;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 150px 1fr;
+    }
+}
+
+.project img {
+    float: left;
+    width: 30%;
+    margin-right: 15px;
+    transition: opacity 0.3s ease;
+}
+
+.project img:hover {
+    opacity: 0.8;
+}
+
+body {
+    margin: 0;
+    padding-top: 70px;
+    padding-bottom: 60px;
+}
